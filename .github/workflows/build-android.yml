@@ -23,10 +23,10 @@ jobs:
 
       - name: Unzip source package
         run: |
-          if [ -f zo-3d-final-release-v1.7.0.zip ]; then unzip -oq zo-3d-final-release-v1.7.0.zip; fi
+          if [ -f zo-3d-final-release-v1.7.1.zip ]; then unzip -oq zo-3d-final-release-v1.7.1.zip; fi
           ls -la
-          if [ -d zo-3d-godot-v1.7 ]; then cp -a zo-3d-godot-v1.7/. .; fi; test -f project.godot
-          test -f export_presets.cfg
+          if [ -d zo-3d-godot-v1.7.1 ]; then cp -a zo-3d-godot-v1.7.1/. .; fi; test -f project.godot
+          test -f export_presets.cfg; grep -iE 'version' export_presets.cfg project.godot || true
 
       - name: Publish docs folder for GitHub Pages
         continue-on-error: true
