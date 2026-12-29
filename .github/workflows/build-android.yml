@@ -15,6 +15,8 @@ jobs:
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -128,6 +130,11 @@ jobs:
           open(path, "w").write(text)
           print(open(path).read())
           PY
+
+      - name: Inject Supabase config
+        run: |
+          python3 -c "import json,os; json.dump({'supabase_url': os.environ.get('SUPABASE_URL',''), 'supabase_anon_key': os.environ.get('SUPABASE_ANON_KEY','')}, open('zo_cloud_config.json','w'))"
+          ls -l zo_cloud_config.json
 
       - name: Import project
         run: timeout 300 ./godot --headless --path . --import || true
