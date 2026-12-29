@@ -21,7 +21,7 @@ jobs:
 
       - name: Unzip source package
         run: |
-          if [ -f zo-3d-godot-source-v7-final.zip ]; then unzip -oq zo-3d-godot-source-v7-final.zip; fi
+          if [ -f zo-3d-final-release-v1.6.zip ]; then unzip -oq zo-3d-final-release-v1.6.zip; fi
           ls -la
           test -f project.godot
           test -f export_presets.cfg
