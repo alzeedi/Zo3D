@@ -14,8 +14,8 @@ jobs:
       - name: Download APK artifact from build run 4
         uses: actions/download-artifact@v4
         with:
-          name: Zo-release-apk
-          run-id: 52442009004
+          pattern: Zo-release-*
+          run-id: 52490212950
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: artifact
       - name: Prepare APK and create release
@@ -26,7 +26,7 @@ jobs:
           find artifact -type f -ls
           APK="$(find artifact -type f -name '*.apk' | head -n 1)"
           test -n "$APK"
-          cp "$APK" Zo-1.6.0.apk
-          ls -l Zo-1.6.0.apk
-          test "$(stat -c%s Zo-1.6.0.apk)" = "138793019"
-          gh release create v1.6.0 Zo-1.6.0.apk --repo "$GITHUB_REPOSITORY" --title "Zo 1.6.0" --notes "Zo 1.6.0 (6) Android APK. Direct download from the Zo page: https://offers.goldenzo.com/ar/zo"
+          cp "$APK" Zo-1.7.0.apk; AAB="$(find artifact -type f -name '*.aab' | head -n 1)"; test -n "$AAB"; cp "$AAB" Zo-1.7.0.aab
+          ls -l Zo-1.7.0.apk
+          test -s Zo-1.7.0.apk
+          gh release create v1.7.0 Zo-1.7.0.apk Zo-1.7.0.aab --repo "$GITHUB_REPOSITORY" --title "Zo 1.7.0" --notes "Zo 1.7.0 (8) Android APK. Direct download from the Zo page: https://offers.goldenzo.com/ar/zo"
