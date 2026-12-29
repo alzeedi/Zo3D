@@ -25,7 +25,7 @@ jobs:
         run: |
           if [ -f zo-3d-final-release-v1.7.0.zip ]; then unzip -oq zo-3d-final-release-v1.7.0.zip; fi
           ls -la
-          test -f project.godot
+          if [ -d zo-3d-godot-v1.7 ]; then cp -a zo-3d-godot-v1.7/. .; fi; test -f project.godot
           test -f export_presets.cfg
 
       - name: Publish docs folder for GitHub Pages
