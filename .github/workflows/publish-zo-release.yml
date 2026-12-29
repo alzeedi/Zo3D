@@ -11,11 +11,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Download APK artifact from build run 9
+      - name: Download APK artifact from build run 10
         uses: actions/download-artifact@v4
         with:
           pattern: Zo-release-*
-          run-id: 52509379731
+          run-id: 52513560385
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: artifact
       - name: Prepare APK and create release
@@ -26,12 +26,12 @@ jobs:
           find artifact -type f -ls
           APK="$(find artifact -type f -name '*.apk' | head -n1)"
           test -n "$APK"
-          cp "$APK" Zo-1.7.2.apk; AAB="$(find artifact -type f -name '*.aab' | head -n1)"; if [ -n "$AAB" ]; then cp "$AAB" Zo-1.7.2.aab; fi
-          ls -l Zo-1.7.2.apk
-          test -s Zo-1.7.2.apk
-          sha256sum Zo-1.7.2.apk | tee SHA256SUMS.txt
-          printf 'Zo 1.7.2 (10)\n\nAndroid release build (APK + AAB). Install the APK on Android to play.\n' > RELEASE_NOTES.md
-          gh release delete v1.7.2 --repo alzeedi/Zo3D --yes --cleanup-tag || true
-          if [ -f Zo-1.7.2.aab ]; then ASSETS="Zo-1.7.2.apk Zo-1.7.2.aab SHA256SUMS.txt"; else ASSETS="Zo-1.7.2.apk SHA256SUMS.txt"; fi
-          gh release create v1.7.2 $ASSETS --repo alzeedi/Zo3D --title "Zo 1.7.2" --notes-file RELEASE_NOTES.md --latest
-          gh release view v1.7.2 --repo alzeedi/Zo3D
+          cp "$APK" Zo-1.8.apk; AAB="$(find artifact -type f -name '*.aab' | head -n1)"; if [ -n "$AAB" ]; then cp "$AAB" Zo-1.8.aab; fi
+          ls -l Zo-1.8.apk
+          test -s Zo-1.8.apk
+          sha256sum Zo-1.8.apk | tee SHA256SUMS.txt
+          printf 'Zo 1.8 (11)\n\nAndroid release build (APK + AAB). Install the APK on Android to play.\n' > RELEASE_NOTES.md
+          gh release delete v1.8 --repo alzeedi/Zo3D --yes --cleanup-tag || true
+          if [ -f Zo-1.8.aab ]; then ASSETS="Zo-1.8.apk Zo-1.8.aab SHA256SUMS.txt"; else ASSETS="Zo-1.8.apk SHA256SUMS.txt"; fi
+          gh release create v1.8 $ASSETS --repo alzeedi/Zo3D --title "Zo 1.8" --notes-file RELEASE_NOTES.md --latest
+          gh release view v1.8 --repo alzeedi/Zo3D
